@@ -19,7 +19,7 @@ References:
 
 from rdkit import Chem
 from rdkit.Chem import Descriptors, Lipinski, Crippen, MolSurf
-from rdkit.Chem import AllChem
+from rdkit.Chem import rdFingerprintGenerator
 import numpy as np
 import pandas as pd
 from typing import Dict, Optional, Union
@@ -239,8 +239,8 @@ class MolecularDescriptorCalculator:
         if mol is None:
             return None
         
-        fp = AllChem.GetMorganFingerprintAsBitVect(mol, radius, nBits=n_bits)
-        return np.array(fp)
+        generator = rdFingerprintGenerator.GetMorganGenerator(radius=radius, fpSize=n_bits)
+        return generator.GetFingerprintAsNumPy(mol).astype(bool)
     
     def tanimoto_similarity(self, smiles1: str, smiles2: str) -> Optional[float]:
         """
@@ -268,7 +268,7 @@ class MolecularDescriptorCalculator:
         if union == 0:
             return 0.0
         
-        return intersection / union
+        return float(intersection / union)
     
     def print_descriptors(self, smiles: str, name: str = "Molecule"):
         """
