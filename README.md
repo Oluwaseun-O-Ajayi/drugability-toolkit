@@ -3,7 +3,7 @@
 **Interpretable, rule-based developability profiles for small molecules, built on RDKit.**
 
 [![tests](https://github.com/Oluwaseun-O-Ajayi/drugability-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/Oluwaseun-O-Ajayi/drugability-toolkit/actions/workflows/tests.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21652624.svg)](https://doi.org/10.5281/zenodo.21652624)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21652623.svg)](https://doi.org/10.5281/zenodo.21652623)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Drugability Toolkit turns a SMILES string into a single, readable profile: physicochemical descriptors, the published drug-likeness rules (Lipinski, Veber, Ghose, Egan, lead-likeness), the quantitative estimate of drug-likeness (QED), the Ertl and Schuffenhauer synthetic accessibility score, PAINS and Brenk structural alerts, qualitative ADMET flags and plain-language suggestions for which properties to adjust. Every number is traceable to an RDKit function or a stated threshold.
@@ -78,7 +78,7 @@ Bug reports, questions and pull requests are welcome; see [CONTRIBUTING.md](CONT
 
 If you use the toolkit, please cite the archived software (see `CITATION.cff`):
 
-Ajayi, O. O. (2026). *Drugability Toolkit*. Zenodo. https://doi.org/10.5281/zenodo.21652624
+Ajayi, O. O. (2026). *Drugability Toolkit*. Zenodo. https://doi.org/10.5281/zenodo.21652623
 
 ## License
 
