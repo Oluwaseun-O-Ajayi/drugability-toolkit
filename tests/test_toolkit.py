@@ -1,6 +1,7 @@
 """Tests for Drugability Toolkit."""
 
 import os
+import importlib.util
 import subprocess
 import sys
 from pathlib import Path
@@ -127,9 +128,22 @@ def test_lead_optimizer_flags_a_large_lipophilic_compound():
 # ------------------------------------------------------------------ scripts
 SCRIPTS = sorted((ROOT / "examples").glob("*.py")) + sorted((ROOT / "validation").glob("*.py"))
 
+# fetch_chembl_approved.py downloads about 3,300 molecules, so it is not run here.
+# benchmark_chembl.py runs only when that download is already present.
+DOWNLOAD_SCRIPTS = {"fetch_chembl_approved.py"}
+NEEDS_DOWNLOAD = {"benchmark_chembl.py": ROOT / "data" / "public" / "chembl_approved.csv"}
+
 
 @pytest.mark.parametrize("script", SCRIPTS, ids=lambda p: p.name)
 def test_example_and_validation_scripts_run(script, tmp_path):
+    if script.name in DOWNLOAD_SCRIPTS:
+        pytest.skip("downloads from ChEMBL; run it by hand")
+    needed = NEEDS_DOWNLOAD.get(script.name)
+    if needed:
+        if not needed.exists():
+            pytest.skip(f"{needed.name} not downloaded; run validation/fetch_chembl_approved.py")
+        if importlib.util.find_spec("scipy") is None:
+            pytest.skip('scipy is not installed; pip install ".[validation]"')
     env = dict(os.environ, MPLBACKEND="Agg", PYTHONIOENCODING="utf-8")
     proc = subprocess.run([sys.executable, str(script)], cwd=tmp_path, env=env,
                           capture_output=True, text=True, timeout=300)

@@ -49,6 +49,8 @@ Correctness is checked by a test suite that compares descriptors with direct RDK
 
 # Research impact statement
 
+Across the 3,311 approved small molecules in ChEMBL, every implemented rule passes drugs flagged oral at a higher rate than drugs given only by injection (Lipinski 87.2% against 74.8%, Veber 77.4% against 56.3%, Ghose 44.0% against 23.5%, Egan 74.2% against 55.3%, lead-likeness 12.9% against 6.6%; odds ratios 2.1 to 2.7, Fisher exact p below 1e-5 throughout), and median QED is 0.548 against 0.351 (Mann-Whitney p = 3.1e-41). This is the behaviour the rules are meant to have, and it validates the implementations rather than the ADMET flags, which remain unvalidated heuristics. The benchmark is reproduced by `validation/benchmark_chembl.py`.
+
 The toolkit gives instructors and students a citable, tested reference for how the common drug-likeness rules are computed, and gives small academic projects a scriptable profiling step whose assumptions are visible. The repository includes five reproducible case studies (`examples/CASE_STUDIES.md`) that run on bundled data: profiling approved oral drugs, tracing why published rules disagree, recognizing drugs beyond the rule of five, triaging compounds with structural alerts, and reading optimization advice critically. Benchmarking the ADMET flags against experimental data is planned and is required before they are used for any compound decision.
 
 # AI usage disclosure

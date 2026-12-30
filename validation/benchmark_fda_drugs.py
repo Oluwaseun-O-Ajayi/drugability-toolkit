@@ -11,8 +11,9 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 print("\n" + "="*70)
-print("BENCHMARK: FDA-Approved Drugs Analysis")
-print("Descriptor, rule and SA profiles of ten approved oral drugs")
+print("ILLUSTRATION: ten approved oral drugs")
+print("Descriptor, rule and SA profiles. For pass rates across approved drugs,")
+print("run validation/benchmark_chembl.py, which uses about 3,300 molecules.")
 print("="*70 + "\n")
 
 # Benchmark dataset: FDA-approved oral drugs
@@ -28,6 +29,20 @@ fda_benchmark = {
     'Sildenafil': {'SMILES': 'CCCC1=NN(C2=C1N=C(NC2=O)C3=C(C=CC(=C3)S(=O)(=O)N4CCN(CC4)C)OCC)C', 'class': 'PDE5 Inhibitor'},
     'Sertraline': {'SMILES': 'CN[C@H]1CC[C@H](c2ccc(Cl)c(Cl)c2)c2ccccc12', 'class': 'SSRI'}
 }
+
+def _rounded(frame):
+    """Round numeric columns to six significant figures.
+
+    RDKit and the QED calculation return the last digits slightly differently between
+    runs and platforms, so writing full precision makes these files change on every run
+    for no reason. Six significant figures is far beyond the precision of any property
+    reported here.
+    """
+    out = frame.copy()
+    for column in out.select_dtypes("number"):
+        out[column] = [float(f"{value:.6g}") for value in out[column]]
+    return out
+
 
 # Initialize tools
 desc_calc = MolecularDescriptorCalculator()
@@ -148,13 +163,15 @@ plt.savefig(Path(__file__).parent / 'fda_benchmark_analysis.png', dpi=300, bbox_
 print("✓ Saved: validation/fda_benchmark_analysis.png")
 
 # Save results
-df.to_csv(Path(__file__).parent / 'fda_benchmark_results.csv', index=False)
+_rounded(df).to_csv(Path(__file__).parent / 'fda_benchmark_results.csv', index=False)
 print("✓ Saved: validation/fda_benchmark_results.csv")
 
 print("\n" + "="*70)
 print("SUMMARY:")
 print("="*70)
-print(f"\n• {ro5_pass_percent:.0f}% of FDA-approved drugs pass Lipinski's RO5")
+print(f"\n• {ro5_pass_count} of these {len(df)} drugs pass Lipinski's RO5 ({ro5_pass_percent:.0f}%).")
+print("  Ten hand-picked drugs cannot estimate the rate among approved drugs;")
+print("  validation/benchmark_chembl.py measures it on about 3,300 molecules.")
 print(f"• Average QED score: {df['QED'].mean():.3f} (range: {df['QED'].min():.3f}-{df['QED'].max():.3f})")
 print(f"• SA scores range from {df['SA_Score'].min():.1f} to {df['SA_Score'].max():.1f}")
 print("\nBenchmark complete")

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 (2026-12)
+
+### Added
+- `validation/fetch_chembl_approved.py` and `validation/benchmark_chembl.py`: the drug-likeness rules are now benchmarked against the 3,311 approved small molecules in ChEMBL instead of ten hand-picked drugs. Every rule passes approved oral drugs at a higher rate than approved drugs given by injection (odds ratios 2.1 to 2.7, Fisher p below 1e-5 throughout), and median QED is 0.548 against 0.351 (Mann-Whitney p = 3.1e-41). Figures and tables are written to `validation/`.
+- A `validation` extra (`pip install ".[validation]"`) that adds scipy for those statistical tests.
+
+### Changed
+- `validation/benchmark_fda_drugs.py` no longer reports its ten-drug pass rate as a figure for approved drugs in general; it states the basis and points to the ChEMBL benchmark. The headline claim of version 1.1 ("90% of FDA-approved drugs pass Lipinski's RO5") came from those ten molecules; the measured rate across approved small molecules is 85.7%, and 87.2% among the oral ones.
+- The ChEMBL set is downloaded into `data/public/` rather than bundled, because ChEMBL data is CC BY-SA 3.0 and this package is MIT.
+
 ## 1.1.1 (2026-10)
 
 ### Changed

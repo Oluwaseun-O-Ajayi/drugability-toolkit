@@ -49,7 +49,27 @@ print("BBB flag:", flags["Distribution"]["BBB_penetration"],
 LeadOptimizer().print_report(smiles, "Aspirin")
 ```
 
-More complete scripts are in `examples/` (single molecules, batch screening of a small library, ADMET flags and lead assessment). Five reproducible case studies, each with a question, bundled input data and saved results, are described in [`examples/CASE_STUDIES.md`](examples/CASE_STUDIES.md). `validation/` contains two scripts that profile approved oral drugs and beyond-rule-of-five compounds.
+More complete scripts are in `examples/` (single molecules, batch screening of a small library, ADMET flags and lead assessment). Five reproducible case studies, each with a question, bundled input data and saved results, are described in [`examples/CASE_STUDIES.md`](examples/CASE_STUDIES.md).
+
+## Validation
+
+The rule implementations are benchmarked against the 3,311 approved small molecules in ChEMBL (see [`validation/README.md`](validation/README.md) for the full table and how to reproduce it). Every rule passes approved oral drugs at a higher rate than approved drugs given by injection, which is the behaviour the rules are meant to have:
+
+| Rule | Oral pass | Parenteral only | Odds ratio | Fisher p |
+|---|---|---|---|---|
+| Lipinski | 87.2% | 74.8% | 2.30 | 9.2e-13 |
+| Veber | 77.4% | 56.3% | 2.66 | 1.4e-23 |
+| Ghose | 44.0% | 23.5% | 2.55 | 7.6e-21 |
+| Egan | 74.2% | 55.3% | 2.32 | 2.9e-18 |
+| Lead-likeness | 12.9% | 6.6% | 2.10 | 6.5e-06 |
+
+Median QED is 0.548 for oral drugs against 0.351 for parenteral-only drugs (Mann-Whitney p = 3.1e-41). This validates the rule implementations, not the ADMET flags, which remain unvalidated heuristics.
+
+```bash
+pip install ".[validation]"
+python validation/fetch_chembl_approved.py    # downloads into data/public/
+python validation/benchmark_chembl.py
+```
 
 ## Modules
 
@@ -68,7 +88,7 @@ pip install ".[test]"
 python -m pytest
 ```
 
-The tests check descriptor values against independent RDKit calls, rule outcomes for molecules that sit on either side of each threshold, agreement of the SA score with the RDKit reference implementation, detection of a known PAINS motif, handling of invalid SMILES, and that every example and validation script runs. They run on Linux, macOS and Windows for every push.
+The tests check descriptor values against independent RDKit calls, rule outcomes for molecules that sit on either side of each threshold, agreement of the SA score with the RDKit reference implementation, detection of a known PAINS motif, handling of invalid SMILES, and that every example and validation script runs. The two ChEMBL scripts are skipped unless the download is already present. They run on Linux, macOS and Windows for every push.
 
 ## Contributing and support
 

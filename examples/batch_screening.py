@@ -8,6 +8,15 @@ from drugability_toolkit import DrugLikenessFilter
 from drugability_toolkit import SyntheticAccessibilityScorer
 import pandas as pd
 
+def _rounded(frame):
+    """Round numeric columns to six significant figures so re-running does not change
+    the saved file in trivial last digits."""
+    out = frame.copy()
+    for column in out.select_dtypes("number"):
+        out[column] = [float(f"{value:.6g}") for value in out[column]]
+    return out
+
+
 print("\n" + "="*70)
 print("EXAMPLE: High-Throughput Virtual Screening")
 print("="*70 + "\n")
@@ -109,6 +118,6 @@ print(f"  QED:    {df['QED'].min():.3f} - {df['QED'].max():.3f}")
 
 # Save results
 output_file = Path(__file__).resolve().parent.parent / 'results' / 'screening_results.csv'
-df.to_csv(output_file, index=False)
+_rounded(df).to_csv(output_file, index=False)
 print(f"\n✅ Results saved to: {output_file}")
 print("="*70 + "\n")
