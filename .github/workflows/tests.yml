@@ -13,6 +13,14 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python-version: ["3.9", "3.12"]
+        exclude:
+          # The ubuntu-latest image (24.04) has no Python 3.9 build available to
+          # actions/setup-python, so Linux 3.9 is covered on 22.04 instead.
+          - os: ubuntu-latest
+            python-version: "3.9"
+        include:
+          - os: ubuntu-22.04
+            python-version: "3.9"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
